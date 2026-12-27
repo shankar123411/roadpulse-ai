@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: roadpulse-python-ai
+    runtime: docker
+    dockerfilePath: ./python-ai-service/Dockerfile
+    dockerContext: ./python-ai-service
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: roadpulse-java-backend
+    runtime: docker
+    dockerfilePath: ./java-challan-backend/Dockerfile
+    dockerContext: ./java-challan-backend
+    plan: free
